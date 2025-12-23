@@ -1,0 +1,194 @@
+# LIVE_AMBULANCE_BOOKING 🚑
+
+**Live Ambulance Booking** is a full-stack web application (Backend + Frontend) for booking ambulances, managing captains (drivers), and tracking rides in real time using WebSockets and Google Maps.
+
+---
+
+## Table of contents
+
+- [Project overview](#project-overview)
+- [Status & known incomplete areas](#status--known-incomplete-areas)
+- [Features](#features)
+- [Repository structure](#repository-structure)
+- [Requirements & prerequisites](#requirements--prerequisites)
+- [Setup & run (local)](#setup--run-local)
+  - [Backend](#backend)
+  - [Frontend](#frontend)
+- [Testing & verification](#testing--verification)
+- [Development TODOs](#development-todos)
+- [Contributing](#contributing)
+- [License](#license)
+
+---
+
+## Project overview 💡
+
+**LIVE_AMBULANCE_BOOKING** is a full-stack, real-time ambulance dispatch and ride-tracking platform that connects patients (users) to nearby captains (drivers) while providing administrators with management and monitoring tools. The system is purpose-built for emergency and urgent transport scenarios where fast match-making and accurate live tracking are essential.
+
+Architecture and components:
+
+- **Backend (Express + MongoDB + WebSockets):** REST endpoints for CRUD and business logic, persistent storage of users, captains, bookings, and logs in MongoDB, and a dedicated WebSocket server (`socketServer.js`) that broadcasts booking requests, acceptances, location telemetry, and ride status updates in real time.
+
+- **Frontend (Vite + React + Redux):** A responsive SPA that handles user and captain authentication, booking creation and acceptance flows, live map displays, and admin dashboards. The frontend consumes the REST API and subscribes to WebSocket events to reflect live system state.
+
+Key flows and behavior:
+
+- A user submits a booking with pickup and dropoff coordinates; the backend searches for nearby available captains and emits the request via WebSocket.
+- Captains receive notifications and can accept; when accepted, the booking transitions to an active state and both user and captain receive ETA and live location updates.
+- During transit, frequent position updates are published so the UI can show progress, routing, and arrival events; the backend persists important state transitions and events for audit and analytics.
+
+Design priorities:
+
+- **Low-latency real-time updates** to ensure timely notifications and accurate ETAs.
+- **Reliability and reconnection** to handle mobile and flaky network environments gracefully.
+- **Extensibility** so features like dynamic pricing, priority dispatch, and multi-resource coordination can be added without major rewrites.
+- **Security & privacy** via JWT-based authentication, role separation (user/captain/admin), and careful handling of personal and location data.
+
+---
+
+## Status & known incomplete areas ⚠️
+
+**Project is incomplete.** The app runs in development but several key areas need work:
+
+- Authentication improvements (refresh tokens, token revocation)
+- Comprehensive unit/integration/E2E tests (backend + frontend)
+- Improved error handling and centralized logging (Sentry/other)
+- Robust socket reconnection and error handling
+- Coverage for edge cases in UI and admin flows
+- Docker/CI and deployment documentation
+
+---
+
+## Features ✅
+
+- User and captain registration/login
+- Booking creation, assignment, and completion
+- Real-time booking status and navigation updates (sockets)
+- Admin panels to view and manage resources
+- Google Maps components for live maps & navigation
+
+---
+
+## Repository structure 🔧
+
+Top-level folders:
+
+- `backend/` — Express API, sockets, controllers, models
+- `frontend/` — Vite + React app, Google Maps components, Redux slices
+
+Key files:
+
+- Backend: `backend/app.js`, `backend/server.js`, `backend/socketServer.js`, `backend/database/db.js`
+- Frontend: `frontend/src/main.jsx`, `frontend/index.html`, `frontend/src/components/GoogleMapsComponents`
+- Routes and controllers: `backend/routes/*`, `backend/controllers/*`
+
+---
+
+## Requirements & prerequisites 🧩
+
+- Node.js (LTS recommended)
+- npm or yarn
+- MongoDB (local or Atlas) — connection in `backend/database/db.js`
+- Google Maps API key (Maps JS + Directions APIs enabled)
+
+---
+
+## Setup & run (local) ▶️
+
+### Backend
+
+1. Install dependencies:
+   ```bash
+   cd backend
+   npm install
+   ```
+2. Create `.env` in `backend/` with example values:
+   ```env
+   PORT=5000
+   MONGO_URI=<your-mongo-uri>
+   JWT_SECRET=<your-jwt-secret>
+   GOOGLE_MAPS_API_KEY=<your-google-maps-api-key>
+   ```
+3. Start the backend (dev):
+   ```bash
+   npm run dev
+   # or: node server.js
+   ```
+4. Notes:
+   - APIs are defined under `backend/routes/`
+   - `socketServer.js` handles real-time events
+
+### Frontend
+
+1. Install dependencies:
+   ```bash
+   cd frontend
+   npm install
+   ```
+2. Create a `.env` or Vite environment variables (e.g., `.env`):
+   ```env
+   VITE_GOOGLE_MAPS_API_KEY=<your-google-maps-api-key>
+   VITE_API_BASE_URL=http://localhost:5000
+   ```
+3. Start the frontend:
+   ```bash
+   npm run dev
+   ```
+4. Open the app in the browser (default Vite port is usually `http://localhost:5173`).
+
+---
+
+## Testing & verification 🧪
+
+Manual checks to verify critical flows:
+
+- Register a user and captain
+- Create a booking as a user and confirm a captain receives a socket notification
+- Captain accepts and completes a booking, confirm state updates in real time
+- Admin pages load and list users/captains/bookings
+
+Suggested tooling:
+
+- Backend: Jest + Supertest
+- Frontend: React Testing Library
+- E2E: Cypress or Playwright
+
+---
+
+## Development TODOs (short list) 📝
+
+1. Add unit and integration tests for backend controllers and models
+2. Add E2E tests for booking and socket flows
+3. Improve authentication (refresh tokens, RBAC, token revocation)
+4. Add socket reconnection and reliability improvements
+5. Centralize logging + error tracking (Sentry)
+6. Add Dockerfile(s) and docker-compose for local dev
+7. Add CI workflow: lint, test, build
+8. Create `.env.example` files and document env variables
+
+If you want, I can create issues for these TODOs and open a PR with tests and a CI workflow.
+
+---
+
+## Contributing 🤝
+
+- Fork the repo and make feature branches (`feature/<name>`)
+- Add tests for any new behavior
+- Follow conventional commits and include clear PR descriptions
+
+---
+
+## License 📜
+
+Add a license (e.g., MIT) if this project will be open source. I can add a `LICENSE` file if you want.
+
+---
+
+If you'd like, I can also:
+
+- Create a `CONTRIBUTING.md`
+- Add `.env.example` files for both backend and frontend
+- Open GitHub issues for the TODO list
+- Add a basic GitHub Actions workflow for linting and tests
+
+Tell me which of those you'd like me to do next.

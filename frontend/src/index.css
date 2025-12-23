@@ -1,0 +1,203 @@
+@import "tailwindcss";
+@theme {
+  --font-primary: "Merriweather", "serif";
+  --font-secondary: "Roboto", "serif";
+  --font-tertiary: "Work Sans", "serif";
+}
+:root {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-synthesis: none;
+  background-color: #ffffff;
+  text-rendering: optimizeLegibility;
+}
+
+.background-image {
+  background-image: url("/LOGO.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-color: rgba(255, 255, 255, 0.797);
+}
+
+.logoStyle {
+  filter: drop-shadow(10px 10px 10px #000000);
+}
+
+.title-color {
+  background: #000000;
+  background: linear-gradient(to right, #000000 40%, #ab0502c1 50%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+input[type="file"] {
+  font-size: medium;
+  background-color: #eeeeee;
+  border-radius: 10px;
+  color: black;
+  width: 100%;
+  outline: none;
+  cursor: pointer;
+}
+
+::-webkit-file-upload-button {
+  color: white;
+  background-color: rgb(243, 126, 105);
+  padding: 6px;
+  width: 50%;
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.button-color {
+  background-color: #eb0404;
+}
+
+.hiddenScrollber {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hiddenScrollber::-webkit-scrollbar {
+  display: none;
+}
+.loader {
+  color: #090909;
+  font-size: 50px;
+  text-indent: -9999em;
+  overflow: hidden;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  position: relative;
+  transform: translateZ(0);
+  animation: mltShdSpin 1.7s infinite ease, round 1.7s infinite ease;
+}
+
+@keyframes mltShdSpin {
+  0% {
+    box-shadow: 0 -0.83em 0 -0.4em, 0 -0.83em 0 -0.42em, 0 -0.83em 0 -0.44em,
+      0 -0.83em 0 -0.46em, 0 -0.83em 0 -0.477em;
+  }
+
+  5%,
+  95% {
+    box-shadow: 0 -0.83em 0 -0.4em, 0 -0.83em 0 -0.42em, 0 -0.83em 0 -0.44em,
+      0 -0.83em 0 -0.46em, 0 -0.83em 0 -0.477em;
+  }
+
+  10%,
+  59% {
+    box-shadow: 0 -0.83em 0 -0.4em, -0.087em -0.825em 0 -0.42em,
+      -0.173em -0.812em 0 -0.44em, -0.256em -0.789em 0 -0.46em,
+      -0.297em -0.775em 0 -0.477em;
+  }
+
+  20% {
+    box-shadow: 0 -0.83em 0 -0.4em, -0.338em -0.758em 0 -0.42em,
+      -0.555em -0.617em 0 -0.44em, -0.671em -0.488em 0 -0.46em,
+      -0.749em -0.34em 0 -0.477em;
+  }
+
+  38% {
+    box-shadow: 0 -0.83em 0 -0.4em, -0.377em -0.74em 0 -0.42em,
+      -0.645em -0.522em 0 -0.44em, -0.775em -0.297em 0 -0.46em,
+      -0.82em -0.09em 0 -0.477em;
+  }
+
+  100% {
+    box-shadow: 0 -0.83em 0 -0.4em, 0 -0.83em 0 -0.42em, 0 -0.83em 0 -0.44em,
+      0 -0.83em 0 -0.46em, 0 -0.83em 0 -0.477em;
+  }
+}
+
+@keyframes round {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.loaderTwo {
+  width: 40px;
+  aspect-ratio: 2;
+  --_g: no-repeat radial-gradient(circle closest-side, #000 90%, #0000);
+  background: var(--_g) 0% 50%, var(--_g) 50% 50%, var(--_g) 100% 50%;
+  background-size: calc(100% / 3) 50%;
+  animation: l3 1s infinite linear;
+}
+@keyframes l3 {
+  20% {
+    background-position: 0% 0%, 50% 50%, 100% 50%;
+  }
+  40% {
+    background-position: 0% 100%, 50% 0%, 100% 50%;
+  }
+  60% {
+    background-position: 0% 50%, 50% 100%, 100% 0%;
+  }
+  80% {
+    background-position: 0% 50%, 50% 50%, 100% 100%;
+  }
+}
+.animation {
+  animation: upPage 200ms linear;
+}
+
+@keyframes upPage {
+  0% {
+    opacity: 0.5;
+  }
+}
+.right-side-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: auto;
+  height: 100%;
+  background: #fffffff5;
+  padding: 15px;
+  transform: translateX(100%);
+  overflow-y: auto;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.right-side-menu.active {
+  animation: slideIn 0.3s forwards;
+}
+
+.right-side-menu.inactive {
+  animation: slideOut 0.3s forwards;
+}
